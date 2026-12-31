@@ -116,6 +116,8 @@ SWYNEX-Write-Verilog/
 ├── validation/
 │   └── validation_results.csv       <- expected vs observed results
 └── evidence/
+    ├── verilog_code.svg             <- Verilog RTL code (image)
+    ├── validation_output.svg        <- testbench PASS output (image)
     ├── simulation_log.txt           <- simulator output (evidence)
     ├── digital_controller_tb.vcd    <- waveform dump from simulation
     └── waveform.svg                 <- expected waveform diagram
