@@ -1,0 +1,22 @@
+test_id,test_case,reset,enable,input_a,input_b,expected_output,observed_output,pass_fail,evidence
+T01,Truth table case 1,0,0,0,0,0,0,PASS,evidence/simulation_log.txt
+T02,Truth table case 2,0,0,0,1,0,0,PASS,evidence/simulation_log.txt
+T03,Truth table case 3,0,0,1,0,0,0,PASS,evidence/simulation_log.txt
+T04,Enable disabled with A=B=1,0,0,1,1,0,0,PASS,evidence/simulation_log.txt
+T05,Truth table case 5,0,1,0,0,0,0,PASS,evidence/simulation_log.txt
+T06,Input A low,0,1,0,1,0,0,PASS,evidence/simulation_log.txt
+T07,Input B low,0,1,1,0,0,0,PASS,evidence/simulation_log.txt
+T08,Normal input (only ON case),0,1,1,1,1,1,PASS,evidence/simulation_log.txt
+T09,Reset active,1,0,0,0,0,0,PASS,evidence/simulation_log.txt
+T10,Reset active,1,0,0,1,0,0,PASS,evidence/simulation_log.txt
+T11,Reset active,1,0,1,0,0,0,PASS,evidence/simulation_log.txt
+T12,Reset priority over enable and inputs,1,0,1,1,0,0,PASS,evidence/simulation_log.txt
+T13,Reset active with enable,1,1,0,0,0,0,PASS,evidence/simulation_log.txt
+T14,Reset active with enable,1,1,0,1,0,0,PASS,evidence/simulation_log.txt
+T15,Reset active with enable,1,1,1,0,0,0,PASS,evidence/simulation_log.txt
+T16,Reset priority (all other inputs high),1,1,1,1,0,0,PASS,evidence/simulation_log.txt
+T17,Registered output and ACTIVE state after clock edge,,,,,Y_reg=1 state=10,Y_reg=1 state=10,PASS,evidence/simulation_log.txt
+T18,Registered output and RESET state after reset,,,,,Y_reg=0 state=00,Y_reg=0 state=00,PASS,evidence/simulation_log.txt
+T19,Registered output and IDLE state when disabled,,,,,Y_reg=0 state=01,Y_reg=0 state=01,PASS,evidence/simulation_log.txt
+T20,Missing or empty input,,,,,INVALID,INVALID (rejected at data-validation level; RTL contract is binary inputs only),PASS,README.md section 10
+T21,Constraint violation (non-binary value 2),,,,,INVALID,INVALID (rejected at data-validation level; RTL contract is binary inputs only),PASS,README.md section 10

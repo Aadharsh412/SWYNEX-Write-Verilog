@@ -106,21 +106,18 @@ which is asynchronous:
 
 ```
 SWYNEX-Write-Verilog/
-├── README.md                        <- this report
-├── rtl/
-│   └── digital_controller.v         <- synthesizable Verilog source
-├── tb/
-│   └── digital_controller_tb.v      <- self-checking testbench
-├── data/
-│   └── practice-data.csv            <- supplied synthetic input data
-├── validation/
-│   └── validation_results.csv       <- expected vs observed results
-└── evidence/
-    ├── verilog_code.svg             <- Verilog RTL code (image)
-    ├── validation_output.svg        <- testbench PASS output (image)
-    ├── simulation_log.txt           <- simulator output (evidence)
-    ├── digital_controller_tb.vcd    <- waveform dump from simulation
-    └── waveform.svg                 <- expected waveform diagram
+├── README.md                              <- this report
+├── 03_Output/
+│   ├── digital_controller.v               <- synthesizable Verilog source
+│   ├── digital_controller_tb.v            <- self-checking testbench
+│   ├── practice-data.csv                  <- supplied synthetic input data
+│   └── Validation_Results.csv             <- expected vs observed results
+└── 04_Evidence/
+    ├── Verilog_Code.svg                   <- Verilog RTL code (image)
+    ├── Waveform.svg                       <- waveform diagram
+    ├── Validation_Output.svg              <- testbench PASS output (image)
+    ├── Simulation_Log.txt                 <- simulator output (evidence)
+    └── digital_controller_tb.vcd          <- waveform dump from simulation
 ```
 
 ## 8. Original-to-Output Workflow
@@ -129,20 +126,20 @@ SWYNEX-Write-Verilog/
 2. Used the supplied synthetic `practice-data.csv` (16 input combinations
    with expected outputs) as the golden reference, consistent with the
    Task 01 truth table.
-3. Wrote the synthesizable RTL in `rtl/digital_controller.v`, recording
+3. Wrote the synthesizable RTL in `03_Output/digital_controller.v`, recording
    interface, reset, and state-machine decisions in the file header.
-4. Wrote a self-checking testbench in `tb/digital_controller_tb.v` that
+4. Wrote a self-checking testbench in `03_Output/digital_controller_tb.v` that
    applies all 16 truth-table cases plus directed sequential and
    corner-case checks, and dumps a VCD waveform.
 5. Compiled and simulated with Icarus Verilog (commands below) and saved
    the simulator output as validation evidence.
 6. Recorded expected vs observed results in
-   `validation/validation_results.csv`.
+   `03_Output/Validation_Results.csv`.
 
 ## 9. How to Reproduce
 
 ```bash
-iverilog -o sim.out rtl/digital_controller.v tb/digital_controller_tb.v
+iverilog -o sim.out 03_Output/digital_controller.v 03_Output/digital_controller_tb.v
 vvp sim.out
 ```
 
@@ -176,13 +173,13 @@ The testbench prints a PASS/FAIL line for every check, a summary, and
 - `output_y_reg` follows `output_y` delayed to the next rising clock
   edge, and drops immediately when reset is asserted.
 - `state` reads `00` in reset, `01` while disabled, and `10` while
-  enabled. See `evidence/waveform.svg` for the expected waveform diagram
-  and `evidence/simulation_log.txt` for the observed simulator output.
+  enabled. See `04_Evidence/Waveform.svg` for the expected waveform diagram
+  and `04_Evidence/Simulation_Log.txt` for the observed simulator output.
 
 ## 11. Validation Results
 
-See `validation/validation_results.csv` for the case-by-case expected vs
-observed results and `evidence/simulation_log.txt` for the raw simulator
+See `03_Output/Validation_Results.csv` for the case-by-case expected vs
+observed results and `04_Evidence/Simulation_Log.txt` for the raw simulator
 evidence. Summary: **24 checks, 0 errors — ALL TESTS PASSED** in Icarus Verilog
 simulation (16 truth-table cases plus 8 directed sequential/corner-case
 checks).
